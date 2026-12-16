@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyde & Associates — Sector Prototype</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --blue:#1a4b8c; --teal:#0e8a8a; --gold:#c9a227;
+    --ink:#1c2430; --muted:#5a6573; --paper:#f4f6f9; --white:#ffffff;
+    --card:#ffffff; --line:#dfe5ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  header{background:var(--navy);color:var(--white);padding:14px 6vw;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:700;letter-spacing:.5px;font-size:1.05rem}
+  .brand span{color:var(--gold)}
+  nav a{color:#c9d4e3;text-decoration:none;margin-left:22px;font-size:.9rem}
+  nav a:hover{color:var(--white)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 70%,var(--teal) 100%);color:var(--white);padding:64px 6vw 56px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero h1{font-size:2.1rem;max-width:720px;line-height:1.2;margin-bottom:14px}
+  .hero p{max-width:640px;color:#d7e2ef;font-size:1.05rem;margin-bottom:28px}
+  .picker-wrap{background:var(--white);border-radius:12px;padding:22px 26px;max-width:720px;box-shadow:0 10px 30px rgba(11,31,58,.25)}
+  .picker-wrap label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:8px;font-weight:600}
+  select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:1rem;color:var(--ink);background:#fff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill '%235a6573' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .persona-tag{display:inline-block;margin-top:14px;font-size:.75rem;padding:4px 10px;border-radius:20px;background:rgba(14,138,138,.15);color:var(--teal);font-weight:600;letter-spacing:.4px}
+  .sector-block{padding:48px 6vw}
+  .sector-block h2{font-size:1.45rem;margin-bottom:8px}
+  .sector-block .lede{color:var(--muted);max-width:700px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(11,31,58,.12)}
+  .card .icon{font-size:1.4rem;margin-bottom:10px}
+  .card h3{font-size:1.02rem;margin-bottom:8px;color:var(--navy)}
+  .card p{font-size:.9rem;color:var(--muted)}
+  .card a{display:inline-block;margin-top:12px;color:var(--blue);text-decoration:none;font-weight:600;font-size:.88rem}
+  .questions{background:var(--white);border-top:1px solid var(--line);padding:40px 6vw}
+  .questions h2{font-size:1.25rem;margin-bottom:6px}
+  .questions .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+  .q-list{max-width:760px;display:flex;flex-direction:column;gap:10px}
+  .q-list a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none;color:var(--ink);font-size:.95rem;transition:border-color .15s,background .15s}
+  .q-list a:hover{border-color:var(--teal);background:#eef7f7}
+  .q-list a b{color:var(--teal);margin-right:8px}
+  footer{background:var(--navy);color:#9aadc4;padding:28px 6vw;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .note{font-size:.78rem;color:var(--muted);margin-top:30px;padding-top:16px;border-top:1px dashed var(--line)}
+  @media(max-width:640px){header{flex-direction:column;gap:10px}nav a{margin:0 10px}.hero{padding:42px 6vw 40px}.hero h1{font-size:1.55rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">HYDE <span>&amp;</span> ASSOCIATES</div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#sectors">Sectors</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 id="hero-title">We make sure your communications are legal wherever you operate.</h1>
+  <p id="hero-sub">Spectrum licensing, regulatory compliance, and network audits for organizations that can't afford downtime or fines.</p>
+  <div class="picker-wrap">
+    <label for="sector">I am a…</label>
+    <select id="sector" onchange="renderSector(this.value)">
+      <option value="energy">Energy &amp; Offshore operator</option>
+      <option value="aviation">Airline or aviation company</option>
+      <option value="maritime">Maritime / shipping company</option>
+      <option value="humanitarian">NGO or humanitarian agency</option>
+      <option value="government">Government or public body</option>
+      <option value="corporate">Major corporation (general)</option>
+      <option value="carrier">Telecoms operator or carrier</option>
+    </select>
+    <span class="persona-tag" id="persona-tag">END-USER PROFILE</span>
+  </div>
+</section>
+
+<section class="sector-block" id="sector-content"></section>
+
+<section class="questions">
+  <h2 id="q-title">Questions we hear from energy &amp; offshore teams</h2>
+  <p class="sub" id="q-sub">Click any question to jump to the service that answers it.</p>
+  <div class="q-list" id="q-list"></div>
+</section>
+
+<footer>
+  <div>© 2026 Hyde &amp; Associates — Prototype for client review</div>
+  <div>Internal mapping: sector → persona (end-user / operator) → service priority</div>
+</footer>
+
+<script>
+const SECTORS = {
+  energy: {
+    title: "Keep your rig's satcom legal across every jurisdiction you drill in.",
+    sub: "Offshore and onshore energy teams run VSAT, microwave, and BGAN across borders where one expired permit means a shutdown. We secure, maintain, and audit every authorization so operations never stall on paperwork.",
+    persona: "END-USER PROFILE",
+    personaClass: "enduser",
+    services: [
+      {icon:"📡",h:"Licensing & Network Compliance",p:"VSAT, microwave links, satphones, SNG, and type approval for field deployments — secured before equipment ships.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Annual renewals tracked across jurisdictions so nothing lapses mid-contract.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour feasibility and cost check before you commit capital to a new site.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Health check on gear already deployed — catch gaps before the regulator does.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Market access analysis, contract review, and transaction rules for cross-border operations.",a:"Talk to an advisor"}
+    ],
+    questions: [
+      ["Can we legally operate BGAN terminals on our platform in West Africa?","licensing"],
+      ["What permits do we need before importing satcom gear into Angola?","licensing"],
+      ["How do we keep 14 country licenses from expiring at different times?","management"],
+      ["Is our existing VSAT network compliant with local type-approval rules?","audit"]
+    ]
+  },
+  aviation: {
+    title: "Air-to-ground and ground-to-air connectivity, fully licensed.",
+    sub: "Airlines and FBOs need lawful spectrum for ACARS, satcom, and Wi-Fi across every FIR they fly. We handle the licensing layer so your connectivity partner can focus on uptime.",
+    persona: "END-USER PROFILE",
+    personaClass: "enduser",
+    services: [
+      {icon:"📡",h:"Licensing & Network Compliance",p:"Aeronautical spectrum, satcom terminals, and ground station authorizations across FIRs.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Multi-country renewals aligned to your fleet and route schedule.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour check on new routes or new aircraft equipment before go-live.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Verify existing ground infrastructure and terminal fleets against current rules.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Market access and regulatory strategy for expanding into new airspace regions.",a:"Talk to an advisor"}
+    ],
+    questions: [
+      ["What licenses does our satcom provider need for routes into India?","licensing"],
+      ["Do our aircraft Wi-Fi systems require separate type approval per country?","licensing"],
+      ["How do we track expiring aeronautical authorizations across 20 FIRs?","management"],
+      ["Is our ground station network audit-ready for the next inspection?","audit"]
+    ]
+  },
+  maritime: {
+    title:"Ship-to-shore compliance for fleets that never stop moving.",
+    sub:"Maritime operators juggle flag-state rules, port-state requirements, and coastal licensing for VSAT and GMDSS. We keep every vessel's connectivity lawful in every water it enters.",
+    persona:"END-USER PROFILE",
+    personaClass:"enduser",
+    services:[
+      {icon:"📡",h:"Licensing & Network Compliance",p:"Maritime VSAT, GMDSS, and coastal earth station authorizations worldwide.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Fleet-wide renewal tracking tied to vessel schedules and flag changes.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour feasibility before deploying new terminals on a vessel class.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Inspect deployed maritime terminals and shore infrastructure for compliance gaps.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Flag-state and port-state regulatory strategy for fleet expansion.",a:"Talk to an advisor"}
+    ],
+    questions:[
+      ["What coastal licenses do we need for VSAT on vessels calling at Brazilian ports?","licensing"],
+      ["How do GMDSS rules interact with our commercial satcom contracts?","advisory"],
+      ["Can you track renewals across 30 vessels under different flags?","management"],
+      ["Are our onboard terminals type-approved for the regions we sail?","audit"]
+    ]
+  },
+  humanitarian:{
+    title:"Connectivity your teams can trust — and regulators can't fault.",
+    sub:"NGOs and UN agencies deploy satcom into fragile states where rules are opaque and enforcement is sudden. We secure the legal right to operate before the first terminal is unpacked.",
+    persona:"END-USER PROFILE",
+    personaClass:"enduser",
+    services:[
+      {icon:"📡",h:"Licensing & Network Compliance",p:"VSAT, BGAN, and satphone authorizations for field missions in 200+ jurisdictions.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Mission-cycle renewals so connectivity survives staff rotations.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour go / no-go on operating legally in a new country of operation.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Compliance check on gear already in the field before an inspection hits.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Regulatory landscape mapping for program design and donor reporting.",a:"Talk to an advisor"}
+    ],
+    questions:[
+      ["Can we operate BGAN in this country without a local partner?","licensing"],
+      ["What are the import rules for satellite terminals into South Sudan?","licensing"],
+      ["How do we prove compliance to donors and host governments?","advisory"],
+      ["Is our existing field network exposed to fines or confiscation?","audit"]
+    ]
+  },
+  government:{
+    title:"Sovereign connectivity, secured through proper channels.",
+    sub:"Ministries and public bodies need lawful spectrum for national networks, emergency systems, and cross-border links. We navigate the regulatory process with the precision government procurement demands.",
+    persona:"OPERATOR / INSTITUTIONAL PROFILE",
+    personaClass:"operator",
+    services:[
+      {icon:"📡",h:"Licensing & Network Compliance",p:"National and regional spectrum authorizations, earth stations, and microwave backbones.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Centralized tracking of all government-held spectrum rights.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour regulatory impact analysis before policy or procurement decisions.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Independent verification of national network compliance posture.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Policy analysis, market access studies, and transaction-rule guidance.",a:"Talk to an advisor"}
+    ],
+    questions:[
+      ["What spectrum is available for a national emergency network?","advisory"],
+      ["How do we license cross-border microwave links with a neighbor state?","licensing"],
+      ["What does an independent audit of our national backbone reveal?","audit"],
+      ["Can you map the regulatory path for a new satellite gateway?","advisory"]
+    ]
+  },
+  corporate:{
+    title:"Global operations need globally lawful connectivity.",
+    sub:"Multinationals running private networks, SD-WAN, and satcom across dozens of countries face a patchwork of rules. We make every site compliant without slowing the business down.",
+    persona:"END-USER PROFILE",
+    personaClass:"enduser",
+    services:[
+      {icon:"📡",h:"Licensing & Network Compliance",p:"Corporate VSAT, private microwave, and terminal authorizations worldwide.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Enterprise-wide renewal calendar aligned to fiscal and audit cycles.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour check before opening connectivity in a new market.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Enterprise network compliance review ahead of internal or external audit.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Market access, contract, and regulatory strategy for expansion.",a:"Talk to an advisor"}
+    ],
+    questions:[
+      ["What do we need to run a private VSAT network in Indonesia?","licensing"],
+      ["How do we consolidate 40 country licenses under one management model?","management"],
+      ["Is our APAC network exposed to type-approval gaps?","audit"],
+      ["What are the rules for corporate satcom in the Middle East?","advisory"]
+    ]
+  },
+  carrier:{
+    title:"Spectrum strategy, market entry, and deal-ready licensing.",
+    sub:"Carriers, tower companies, and satellite operators need regulatory counsel that thinks in auctions, M&A, and infrastructure. We bring the operator-side depth your transactions require.",
+    persona:"OPERATOR PROFILE",
+    personaClass:"operator",
+    services:[
+      {icon:"📡",h:"Licensing & Network Compliance",p:"Full-cycle spectrum licensing from application through award and renewal.",a:"Explore licensing"},
+      {icon:"📆",h:"Licensing Management",p:"Portfolio-level license administration across your footprint.",a:"See the retainer model"},
+      {icon:"✅",h:"Regulatory Assessment",p:"48-hour regulatory due diligence on market entry or acquisition targets.",a:"Request an assessment"},
+      {icon:"🔍",h:"Network Audits",p:"Independent review of licensed networks for compliance and optimization.",a:"Book an audit"},
+      {icon:"📄",h:"Studies & Advisory",p:"Spectrum valuation, auction strategy, M&A regulatory clearance, and market access.",a:"Talk to an advisor"}
+    ],
+    questions:[
+      ["What spectrum is coming available in this market, and at what cost?","advisory"],
+      ["How do we structure a cross-border tower acquisition cleanly?","advisory"],
+      ["Can you run regulatory due diligence on a target MVNO?","advisory"],
+      ["Is our licensed network portfolio optimized or over-held?","audit"]
+    ]
+  }
+};
